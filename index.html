@@ -856,6 +856,44 @@ h1:focus,h1:focus-visible{outline:none}
 @media(max-width:1199px){.hdr .brand img{width:146px}}
 @media(max-width:599px){.hdr-in{min-height:104px;padding-block:8px}.hdr .brand img{width:132px}}
 @media(max-width:420px){.hdr .brand img{width:116px}}
+/* ADWA horizontal identity and accessible services navigation */
+.hdr{background:#fff;border-top:0;border-bottom:1px solid #d9dfd8}
+.hdr-in{min-height:133px;padding-block:12px;gap:1.05rem}
+.hdr .brand{display:flex;flex-direction:row;align-items:center;gap:12px;min-width:0;flex-shrink:0;text-align:left}
+.hdr .brand-shield{display:block;width:95px;height:104px;object-fit:contain;max-width:none;filter:none}
+.brand-words{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.08;border-left:1px solid #bb923d;padding-left:14px;white-space:nowrap}
+.brand .brand-title{font-family:Georgia,'Times New Roman',serif;color:#b78a24;font-size:clamp(2.6rem,3.45vw,4.25rem);font-weight:700;letter-spacing:.025em;line-height:.95}
+.brand .brand-subtitle{color:#123c2b;font-weight:800;font-size:clamp(.64rem,.91vw,.95rem);letter-spacing:.015em;line-height:1.45}
+.brand .brand-tagline{font-family:Georgia,'Times New Roman',serif;font-style:italic;color:#164b35;font-weight:600;font-size:clamp(.65rem,.85vw,.93rem);line-height:1.45;margin-top:2px}
+.hdr .nav{gap:1.3rem;align-items:center}
+.hdr .nav a,.hdr .services-toggle{font-size:.91rem;font-weight:750;letter-spacing:0;color:#133b2b}
+.hdr .nav a[aria-current="page"]::after,.hdr .services-toggle[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:3px;background:#b89030}
+.nav-services{position:relative;display:flex;align-items:center}
+.services-toggle{border:0;background:transparent;cursor:pointer;padding:.6rem .2rem;font-family:inherit;position:relative;white-space:nowrap}
+.services-toggle span{font-size:1.1em;padding-left:4px}
+.services-toggle:hover,.services-toggle:focus-visible{color:#b48a23}
+.services-dropdown{display:none;position:absolute;z-index:200;top:100%;left:0;min-width:238px;padding:.6rem;background:#fff;border:1px solid #d8dbc9;border-top:3px solid #b89237;box-shadow:0 16px 30px rgba(10,42,30,.18);border-radius:0 0 10px 10px}
+.nav-services:hover .services-dropdown,.nav-services:focus-within .services-dropdown,.nav-services.is-open .services-dropdown{display:flex;flex-direction:column}
+.hdr .services-dropdown a{display:block;padding:12px 14px;color:#123d2b;font-size:.9rem;font-weight:700;white-space:nowrap;border-radius:5px}
+.hdr .services-dropdown a:hover,.hdr .services-dropdown a:focus-visible{background:#f5f0e4;color:#7b5b17}
+.hdr .services-dropdown a[aria-current="page"]::after{display:none}
+.hdr .services-dropdown a[aria-current="page"]{background:#f7f1df}
+.hdr-right{gap:.7rem}
+.hdr .tel{font-size:.88rem}
+.hdr .btn-book{background:#083c2c;color:white;letter-spacing:.02em;font-size:.78rem;border:2px solid #c8a043;border-radius:8px;box-shadow:0 3px 0 #b38d27}
+.hdr .btn-book:hover{background:#17583f;color:white}
+@media(max-width:1499px){.hdr .brand-shield{width:75px;height:84px}.brand .brand-title{font-size:2.7rem}.brand .brand-subtitle{font-size:.68rem}.brand .brand-tagline{font-size:.68rem}.hdr .nav{gap:.85rem}.hdr .nav a,.hdr .services-toggle{font-size:.83rem}.hdr-in{min-height:112px}}
+@media(max-width:1349px){.hdr .nav{display:none}.hdr .burger{display:inline-flex}.hdr .tel{display:none}}
+@media(min-width:1350px){.hdr .nav{display:flex}.hdr .burger{display:none}.hdr .tel{display:inline-flex}}
+@media(max-width:767px){.hdr .brand-shield{width:64px;height:72px}.hdr-in{min-height:92px}.brand-words{padding-left:9px}.brand .brand-title{font-size:2.05rem}.brand .brand-subtitle{font-size:.54rem}.brand .brand-tagline{font-size:.57rem}}
+@media(max-width:599px){.hdr .btn-book{display:none}}
+@media(max-width:420px){.hdr .brand-shield{width:47px;height:58px}.brand .brand-title{font-size:1.7rem}.brand .brand-subtitle{font-size:.45rem}.brand .brand-tagline{font-size:.48rem}.hdr .brand{gap:5px}.hdr-in{min-height:79px}.hdr .burger{width:38px}}
+.mnav .mobile-services-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:54px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;font-family:var(--display);font-size:1.15rem;letter-spacing:.04em;color:var(--green);cursor:pointer}
+.mnav .mobile-services-toggle[aria-expanded="true"]{color:#98721d}
+.mnav .mobile-services-panel{padding:4px 0 12px 16px;border-bottom:1px solid var(--line)}
+.mnav .mobile-services-panel[hidden]{display:none}
+.mnav .mobile-services-panel a{font-family:var(--body);font-size:1rem;min-height:47px;border-bottom:0}
+
 </style>
 </head>
 <body>
@@ -867,8 +905,9 @@ h1:focus,h1:focus-visible{outline:none}
 <div class="partner-bar"><div class="wrap"><span>Independent cleaner?</span> <a href="#/partner">Explore Cleaning Partnerships <b aria-hidden="true">→</b></a></div></div>
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="#/" aria-label="ADWA Veteran Facility Services — home">
-      <img src="/adwa-logo-cleaning.webp" alt="ADWA Veteran Facility Services LLC — Residential &amp; Commercial Cleaning" width="500" height="382" decoding="async">
+    <a class="brand" href="#/" aria-label="ADWA Veteran Facility Services LLC home">
+      <img class="brand-shield" src="/adwa-shield-horizontal.webp" alt="" width="408" height="448" decoding="async">
+      <span class="brand-words"><strong class="brand-title">ADWA</strong><span class="brand-subtitle">VETERAN FACILITY SERVICES LLC</span><span class="brand-tagline">Residential &amp; Commercial Cleaning</span></span>
     </a>
 
     <nav class="nav" id="desknav" aria-label="Primary"></nav>
@@ -878,7 +917,7 @@ h1:focus,h1:focus-visible{outline:none}
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
         +1 (888) 983-9843
       </a>
-      <a class="btn btn-gold btn-book" href="#/book">Book Cleaning</a>
+      <a class="btn btn-gold btn-book" href="#/book">Request Service</a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
         <svg id="ic-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         <svg id="ic-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -1682,10 +1721,12 @@ const FORM_ENDPOINT = "https://formspree.io/f/mbgroarv";
 const LEGACY_ROUTES = {"/commercial":"/services", "/government":"/federal", "/#booking":"/book"};
 
 const NAV = [
-  ["/about", "About"],
+  ["/", "Home"],
   ["/residential", "Residential"],
   ["/services", "Commercial"],
-  ["/federal", "Government Contracts"]
+  ["/federal", "Government"],
+  ["/about", "About"],
+  ["/contact", "Contact"]
 ];
 const NAV_FOOTER_ONLY = [
   ["/book", "Request Cleaning Service"],
@@ -1869,15 +1910,44 @@ const ADDRESS_SHORT = (BUSINESS.addressCity + ", " + BUSINESS.addressState + (BU
    ══════════════════════════════════════════════════════════════ */
 
 function renderNav(){
-  const link = ([h, l]) => '<a href="#'+h+'">'+esc(l)+"</a>";
-  $("#desknav").innerHTML = NAV.map(link).join("");
+  const serviceLinks = [
+    ["/residential","Residential Cleaning"],
+    ["/services","Commercial Cleaning"],
+    ["/federal","Government Contracts"]
+  ];
+  const items = serviceLinks.map(([path,label]) =>
+    '<a href="#'+path+'">'+esc(label)+'</a>').join("");
+  $("#desknav").innerHTML =
+    '<a href="#/" class="nav-link">Home</a>' +
+    '<div class="nav-services" id="nav-services">' +
+      '<button type="button" id="services-toggle" class="services-toggle" aria-expanded="false" aria-controls="services-dropdown" aria-haspopup="true">Services <span aria-hidden="true">⌄</span></button>' +
+      '<div class="services-dropdown" id="services-dropdown">'+items+'</div>' +
+    '</div>' +
+    '<a href="#/about" class="nav-link">About</a>' +
+    '<a href="#/contact" class="nav-link">Contact</a>';
   $("#mobnav").innerHTML =
-    NAV.map(link).join("") +
-    '<a class="btn btn-gold" href="#/book">Book a Cleaning</a>' + '<a class="btn btn-outline" href="#/residential#request">Request a Free Quote</a>' +
-    '<p class="mnav-more">More</p>' +
-    NAV_MORE.map(link).join("") +
-    '<a class="mnav-tel" href="'+BUSINESS.phoneHref+'">Call '+BUSINESS.phone+"</a>";
-  // Footer navigation is now authored directly in the premium footer.
+    '<a href="#/">Home</a>' +
+    '<button type="button" class="mobile-services-toggle" id="mobile-services-toggle" aria-expanded="false" aria-controls="mobile-services-panel">Services <span aria-hidden="true">⌄</span></button>' +
+    '<div class="mobile-services-panel" id="mobile-services-panel" hidden>'+items+'</div>' +
+    '<a href="#/about">About</a><a href="#/contact">Contact</a>' +
+    '<a class="btn btn-gold" href="#/book">Request Cleaning Service</a>' +
+    '<a class="mnav-tel" href="'+BUSINESS.phoneHref+'">Call '+BUSINESS.phone+'</a>';
+  const services = $("#nav-services"), toggle = $("#services-toggle");
+  const hideServices = () => { services.classList.remove("is-open"); toggle.setAttribute("aria-expanded","false"); };
+  const showServices = () => { services.classList.add("is-open"); toggle.setAttribute("aria-expanded","true"); };
+  toggle.addEventListener("click", () => services.classList.contains("is-open") ? hideServices() : showServices());
+  services.addEventListener("mouseenter", showServices);
+  services.addEventListener("mouseleave", hideServices);
+  services.addEventListener("focusout", e => { if (!services.contains(e.relatedTarget)) hideServices(); });
+  document.addEventListener("click", e => { if (!services.contains(e.target)) hideServices(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") {hideServices(); if(services.contains(document.activeElement)) toggle.focus();} });
+  const mobileToggle=$("#mobile-services-toggle"), mobilePanel=$("#mobile-services-panel");
+  mobileToggle.addEventListener("click", () => {
+    const open=mobileToggle.getAttribute("aria-expanded")==="true";
+    mobileToggle.setAttribute("aria-expanded",String(!open));
+    mobilePanel.hidden=open;
+  });
+  window.addEventListener("hashchange", hideServices);
 }
 
 function renderResidential(){ /* Service requests are collected through Jobber. */ }
@@ -2068,11 +2138,17 @@ function route(){
   const path = PAGE_META[canonicalPath] ? canonicalPath : "/";
 
   $$(".page").forEach(p => { p.hidden = p.dataset.page !== path; });
-  $$("#desknav a, #mobnav a, #ftr-nav a").forEach(a => {
+  $("#desknav a, #mobnav a, #ftr-nav a").forEach(a => {
     const href = a.getAttribute("href");
     if (href === "#" + path || href === "#" + raw) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
+  const serviceActive = ["/residential", "/services", "/federal"].includes(path);
+  const servicesToggle = $("#services-toggle");
+  if (servicesToggle) {
+    if (serviceActive) servicesToggle.setAttribute("aria-current", "page");
+    else servicesToggle.removeAttribute("aria-current");
+  }
 
   const [title, desc] = PAGE_META[path];
   document.title = title;
@@ -2109,6 +2185,10 @@ function route(){
    ══════════════════════════════════════════════════════════════ */
 
 function closeMenu(){
+  const mobileServices = $("#mobile-services-toggle");
+  const mobileServicesPanel = $("#mobile-services-panel");
+  if (mobileServices) mobileServices.setAttribute("aria-expanded","false");
+  if (mobileServicesPanel) mobileServicesPanel.hidden = true;
   $("#mnav").dataset.open = "false";
   $("#burger").setAttribute("aria-expanded", "false");
   $("#burger").setAttribute("aria-label", "Open menu");
