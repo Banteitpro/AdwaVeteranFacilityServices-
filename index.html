@@ -847,6 +847,15 @@ h1:focus,h1:focus-visible{outline:none}
 .about-residential-grid{grid-template-columns:1fr!important;max-width:820px;margin-inline:auto}
 .res-addr-grid label{display:block;font-size:.8rem;color:#3D5446;font-weight:700}.res-addr-grid .inp{margin-top:.42rem;border-radius:6px}.res-addr-grid{display:grid;grid-template-columns:2fr 1.4fr .8fr;gap:1rem;margin-top:1rem}
 @media(max-width:760px){.res-addr-grid{grid-template-columns:1fr}.residential-hero,.residential-hero-inner{min-height:520px}}
+/* ADWA full brand lockup: legible without disrupting desktop or mobile navigation */
+.hdr-in{min-height:116px}
+.hdr .brand{display:flex;align-items:center;flex-direction:row;gap:0;flex-shrink:0}
+.hdr .brand img{width:158px;height:auto;max-width:100%;object-fit:contain;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.08))}
+.ftr-premium .ftr-mark{padding:.75rem 1rem}
+.ftr-premium .ftr-mark img{width:218px;max-width:100%;height:auto;object-fit:contain}
+@media(max-width:1199px){.hdr .brand img{width:146px}}
+@media(max-width:599px){.hdr-in{min-height:104px;padding-block:8px}.hdr .brand img{width:132px}}
+@media(max-width:420px){.hdr .brand img{width:116px}}
 </style>
 </head>
 <body>
@@ -859,8 +868,7 @@ h1:focus,h1:focus-visible{outline:none}
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="#/" aria-label="ADWA Veteran Facility Services — home">
-      <img src="/adwa-logo-header.png" alt="" width="120" height="152" decoding="async">
-      <span><b>ADWA</b><i>Veteran Facility Services LLC</i></span>
+      <img src="/adwa-logo-cleaning.webp" alt="ADWA Veteran Facility Services LLC — Residential &amp; Commercial Cleaning" width="500" height="382" decoding="async">
     </a>
 
     <nav class="nav" id="desknav" aria-label="Primary"></nav>
@@ -1584,7 +1592,7 @@ h1:focus,h1:focus-visible{outline:none}
   </div>
   <div class="wrap ftr-main">
     <div class="ftr-brand-column">
-      <a class="ftr-mark" href="#/" aria-label="ADWA homepage"><img src="/adwa-logo-footer.png" alt="ADWA Veteran Facility Services LLC logo" width="180" height="166" loading="lazy"></a>
+      <a class="ftr-mark" href="#/" aria-label="ADWA homepage"><img src="/adwa-logo-cleaning.webp" alt="ADWA Veteran Facility Services LLC — Residential &amp; Commercial Cleaning" width="500" height="382" loading="lazy"></a>
       <h2>ADWA Veteran Facility Services LLC</h2>
       <p>Thoughtful residential cleaning with clear communication and attention to the details that make a home feel welcoming.</p>
       <span class="ftr-local">Philadelphia, Pennsylvania · Serving Greater Philadelphia &amp; South Jersey</span>
@@ -2040,7 +2048,7 @@ function renderChrome(){
     name: BUSINESS.name,
     description:"Residential home cleaning and facility services in Greater Philadelphia and South Jersey.",
     telephone: BUSINESS.phone, email: BUSINESS.email, url: BUSINESS.siteUrl,
-    logo: BUSINESS.siteUrl + "/adwa-logo-footer.png",
+    logo: BUSINESS.siteUrl + "/adwa-logo-cleaning.webp",
     address:{"@type":"PostalAddress",addressLocality:BUSINESS.addressCity,
              addressRegion:BUSINESS.addressState,addressCountry:"US"},
     areaServed: BUSINESS.serviceArea, naics: BUSINESS.naicsPrimary,
