@@ -141,6 +141,11 @@ ul,ol{margin:0;padding:0;list-style:none}
 .booking-placeholder-code{margin-top:1rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;letter-spacing:.04em;color:var(--muted)}
 .booking-placeholder-text{margin-top:.5rem;font-weight:700;letter-spacing:.06em;color:var(--green)}
 .booking-alt{text-align:center;margin-top:1.1rem}
+.booking-embed{margin-top:1.5rem;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;overflow:hidden}
+.booking-embed iframe{display:block;width:100%;height:1600px;border:0}
+@media(max-width:760px){.booking-embed iframe{height:2000px}}
+.booking-fallback{margin-top:.8rem;font-size:.85rem;color:var(--muted)}
+.booking-fallback a{color:#1A4938;font-weight:700}
 .hiw{list-style:none;margin:2.2rem auto 0;padding:0;display:grid;gap:1.1rem;max-width:64rem;grid-template-columns:1fr}
 @media (min-width:760px){.hiw{grid-template-columns:repeat(3,1fr)}}
 .hiw li{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:1.6rem 1.5rem}
@@ -980,7 +985,7 @@ h1:focus,h1:focus-visible{outline:none}
  </div></div>
 <div class="res-section home-price-band"><div class="wrap home-price-band-inner">
     <div><p class="res-overline">Simple, straightforward pricing</p><h2>No guessing what a clean might cost.</h2><p>Our published standard-clean rates are organized by home size, with clearly listed options for extra attention. Explore the full pricing guide and build a quick estimate before you inquire.</p></div>
-    <div class="home-price-highlight"><span>STANDARD CLEANING</span><strong>From $180</strong><small>1 bedroom · 1 bathroom</small><a class="action action-primary" href="#/residential#pricing">View all residential prices <span aria-hidden="true">→</span></a></div>
+    <div class="home-price-highlight"><span>STANDARD CLEANING</span><strong>From $174</strong><small>1 bedroom · 1 bathroom · under 1,000 sq ft</small><a class="action action-primary" href="#/residential#pricing">View all residential prices <span aria-hidden="true">→</span></a></div>
   </div></div>
 
   <div class="res-section home-about-teaser"><div class="wrap home-about-grid">
@@ -1039,19 +1044,24 @@ h1:focus,h1:focus-visible{outline:none}
 </ul>
 </div></div>
 <div class="res-section price-section" id="pricing"><div class="wrap">
-    <div class="res-section-head res-section-head-center"><p class="res-overline">Straightforward residential pricing</p><h2>Choose your home size.<br>See your estimated price.</h2><p>These are the standard maintenance-cleaning rates from our current pricing guide. Select a home size and any additional services to see an indicative total.</p></div>
-    <div class="pricing-interface"><div class="pricing-choices"><h3>1. Choose your home size</h3><fieldset class="price-radio-group" aria-label="Select your home size">
-      <label class="res-price-choice is-selected"><input type="radio" name="homeRate" value="180" data-home="1 Bedroom / 1 Bathroom" checked><span><strong>1 Bedroom · 1 Bathroom</strong><small>Standard clean</small></span><b>$180</b></label>
-      <label class="res-price-choice"><input type="radio" name="homeRate" value="205" data-home="2 Bedrooms / 1 Bathroom"><span><strong>2 Bedrooms · 1 Bathroom</strong><small>Standard clean</small></span><b>$205</b></label>
-      <label class="res-price-choice"><input type="radio" name="homeRate" value="260" data-home="3 Bedrooms / 2 Bathrooms"><span><strong>3 Bedrooms · 2 Bathrooms</strong><small>Standard clean</small></span><b>$260</b></label>
-      <label class="res-price-choice"><input type="radio" name="homeRate" value="315" data-home="4 Bedrooms / 3 Bathrooms"><span><strong>4 Bedrooms · 3 Bathrooms</strong><small>Standard clean</small></span><b>$315</b></label>
-    </fieldset><h3 class="add-ons-title">2. Add any extras</h3><fieldset class="price-addons" aria-label="Optional cleaning add-ons">
-      <label><input type="checkbox" name="priceExtra" data-label="Deep cleaning upgrade" value="60"><span>Deep cleaning upgrade</span><b>+$60</b></label>
-      <label><input type="checkbox" name="priceExtra" data-label="Move-in / move-out detail" value="100"><span>Move-in / move-out detail</span><b>+$100</b></label>
+    <div class="res-section-head res-section-head-center"><p class="res-overline">Straightforward residential pricing</p><h2>Choose your clean and home size.<br>See your estimated price.</h2><p>These prices match our online booking form for a home in average condition with no pets. Pick a service, a home size, and any extras to see your total.</p></div>
+    <div class="pricing-interface"><div class="pricing-choices"><h3>1. Choose your service</h3><fieldset class="price-radio-group" aria-label="Select your cleaning service">
+      <label class="res-price-choice is-selected"><input type="radio" name="serviceType" value="std" data-service="Standard cleaning" checked><span><strong>Standard cleaning</strong><small>Regular refresh</small></span></label>
+      <label class="res-price-choice"><input type="radio" name="serviceType" value="deep" data-service="Deep cleaning"><span><strong>Deep cleaning</strong><small>Extra attention to buildup</small></span></label>
+      <label class="res-price-choice"><input type="radio" name="serviceType" value="move" data-service="Move-in / move-out cleaning"><span><strong>Move-in / move-out</strong><small>For homes in transition</small></span></label>
+    </fieldset><h3 class="add-ons-title">2. Choose your home size</h3><fieldset class="price-radio-group" aria-label="Select your home size">
+      <label class="res-price-choice is-selected"><input type="radio" name="homeRate" data-std="174" data-deep="249" data-move="324" data-home="1 Bedroom / 1 Bathroom" checked><span><strong>1 Bedroom · 1 Bathroom</strong><small>Under 1,000 sq ft</small></span><b>$174</b></label>
+      <label class="res-price-choice"><input type="radio" name="homeRate" data-std="204" data-deep="279" data-move="354" data-home="2 Bedrooms / 1 Bathroom"><span><strong>2 Bedrooms · 1 Bathroom</strong><small>1,000 – 1,499 sq ft</small></span><b>$204</b></label>
+      <label class="res-price-choice"><input type="radio" name="homeRate" data-std="274" data-deep="424" data-move="524" data-home="3 Bedrooms / 2 Bathrooms"><span><strong>3 Bedrooms · 2 Bathrooms</strong><small>1,500 – 1,999 sq ft</small></span><b>$274</b></label>
+      <label class="res-price-choice"><input type="radio" name="homeRate" data-std="344" data-deep="494" data-move="594" data-home="4 Bedrooms / 3 Bathrooms"><span><strong>4 Bedrooms · 3 Bathrooms</strong><small>2,000 – 2,499 sq ft</small></span><b>$344</b></label>
+    </fieldset><h3 class="add-ons-title">3. Add any extras</h3><fieldset class="price-addons" aria-label="Optional cleaning add-ons">
       <label><input type="checkbox" name="priceExtra" data-label="Inside refrigerator" value="35"><span>Inside refrigerator</span><b>+$35</b></label>
       <label><input type="checkbox" name="priceExtra" data-label="Inside oven" value="35"><span>Inside oven</span><b>+$35</b></label>
+      <label><input type="checkbox" name="priceExtra" data-label="Baseboards" value="30"><span>Baseboards</span><b>+$30</b></label>
+      <label><input type="checkbox" name="priceExtra" data-label="Inside dishwasher" value="25"><span>Inside dishwasher</span><b>+$25</b></label>
+      <label><input type="checkbox" name="priceExtra" data-label="Pet home" value="25"><span>Pets in the home</span><b>+$25</b></label>
     </fieldset></div>
-    <aside class="res-estimate" aria-label="Your cleaning estimate"><p class="res-overline">YOUR ESTIMATE</p><p class="estimate-label" id="estimate-home">1 Bedroom / 1 Bathroom</p><div class="estimate-number" id="estimate-total" aria-live="polite">$180</div><p class="estimate-extras" id="estimate-extras">Standard cleaning, no add-ons</p><div class="estimate-divider"></div><p class="estimate-explainer">This calculator uses the published prices above. The final quote will confirm your home's condition, selected tasks, service area, and any additional requirements before you approve service.</p><div class="estimate-cta-pair"><a class="action action-primary" href="#/book" id="estimate-book-cta">Request Cleaning Service <span aria-hidden="true">↗</span></a><a class="action action-outline" href="#/residential#request" id="estimate-cta">Request This Quote <span aria-hidden="true">↗</span></a></div><p class="estimate-note">Estimates are informational. ADWA confirms final pricing and cleaner availability before scheduling. Payment instructions are provided separately if applicable.</p></aside></div>
+    <aside class="res-estimate" aria-label="Your cleaning estimate"><p class="res-overline">YOUR ESTIMATE</p><p class="estimate-label" id="estimate-home">1 Bedroom / 1 Bathroom</p><div class="estimate-number" id="estimate-total" aria-live="polite">$174</div><p class="estimate-extras" id="estimate-extras">Standard cleaning, no add-ons</p><div class="estimate-divider"></div><p class="estimate-explainer">Prices assume average home condition. Your exact price depends on your square footage, the condition of your home, and the extras you choose, and you'll see it before you confirm.</p><div class="estimate-cta-pair"><a class="action action-primary" href="#/book" id="estimate-book-cta">Book This Cleaning <span aria-hidden="true">↗</span></a><a class="action action-outline" href="#/residential#request" id="estimate-cta">Request This Quote <span aria-hidden="true">↗</span></a></div><p class="estimate-note">This estimate is a guide. Your exact price, based on square footage and home condition, is shown in the online booking form before you confirm. Pennsylvania sales tax and a 3% card processing fee are added at checkout.</p></aside></div>
     <p class="pricing-footnote">Have a different home size or special request? <a href="#/residential#request">Ask us for a custom quote.</a> Recurring-service rates and availability are confirmed individually.</p>
   </div></div>
 
@@ -1060,9 +1070,10 @@ h1:focus,h1:focus-visible{outline:none}
   <div class="res-section res-quote-section" id="request"><div class="wrap res-quote-layout">
     <div class="res-quote-aside"><p class="res-overline">Get started</p><h2>Tell us about your home.</h2><p>Tell us what you need and we'll follow up with a quote and available dates.</p><div class="quote-support"><span aria-hidden="true">☎</span><div><strong>Prefer to speak with someone?</strong><a href="tel:+18889839843">(888) 983-9843</a></div></div><div class="quote-support"><span aria-hidden="true">✉</span><div><strong>Or email us directly</strong><a href="mailto:info@adwaveteranfacilityservices.com">info@adwaveteranfacilityservices.com</a></div></div></div>
     <div class="res-form-card">
-      <div class="res-form-heading"><h3>Request your free cleaning quote</h3><p>Online booking is coming soon. For now, reach us directly and we'll send you a quote and available dates.</p></div>
+      <div class="res-form-heading"><h3>Ready to book?</h3><p>Book online and see your price instantly, or call us if you'd like a custom quote.</p></div>
       <p id="res-quote-estimate" class="res-form-subnote" aria-live="polite" hidden></p>
-      <a class="action action-primary res-submit" href="tel:+18889839843">Call (888) 983-9843</a>
+      <a class="action action-primary res-submit" href="#/book">Book Online</a>
+      <a class="action action-outline res-submit" href="tel:+18889839843">Call (888) 983-9843</a>
       <p class="res-form-subnote">Prefer email? Write to <a href="mailto:info@adwaveteranfacilityservices.com">info@adwaveteranfacilityservices.com</a>. ADWA confirms pricing and availability before scheduling.</p>
     </div>
   </div></div>
@@ -1073,19 +1084,25 @@ h1:focus,h1:focus-visible{outline:none}
 <li>Philadelphia</li><li>Montgomery County</li><li>Delaware County</li><li>Chester County</li><li>Bucks County</li><li>Surrounding Counties</li>
 </ul><p class="res-area-note">Not sure whether we cover your neighborhood? <a href="#/residential#request">Send us a quick request</a> or call <a href="tel:+18889839843">(888) 983-9843</a>.</p>
 </div></div>
-<div class="res-section res-faq"><div class="wrap"><div class="res-section-head res-section-head-center"><p class="res-overline">Good to know</p><h2>Common cleaning questions</h2></div><div class="faq-stack"><details><summary>What's included in a standard cleaning?</summary><p>Standard cleaning focuses on routine household areas such as kitchens, bathrooms, bedrooms, and living spaces. We'll confirm a specific task list for your home before the appointment.</p></details><details><summary>Are the prices on this page final?</summary><p>These are the published rates for the listed home sizes and standard maintenance cleaning. We'll confirm the final scope and price before service, including any extras you request.</p></details><details><summary>Can I request weekly or biweekly cleaning?</summary><p>Yes. You can request recurring visits through our quote form. We'll discuss frequency, pricing, and available appointments with you.</p></details><details><summary>Can I request a cleaning online?</summary><p>Online booking is coming soon. For now, call or email us with your preferred date and cleaning details, and ADWA will confirm pricing and cleaner availability before scheduling.</p></details></div></div></div>
+<div class="res-section res-faq"><div class="wrap"><div class="res-section-head res-section-head-center"><p class="res-overline">Good to know</p><h2>Common cleaning questions</h2></div><div class="faq-stack"><details><summary>What's included in a standard cleaning?</summary><p>Standard cleaning focuses on routine household areas such as kitchens, bathrooms, bedrooms, and living spaces. We'll confirm a specific task list for your home before the appointment.</p></details><details><summary>Are the prices on this page final?</summary><p>These are the published rates for the listed home sizes and standard maintenance cleaning. We'll confirm the final scope and price before service, including any extras you request.</p></details><details><summary>Can I request weekly or biweekly cleaning?</summary><p>Yes. You can request recurring visits through our quote form. We'll discuss frequency, pricing, and available appointments with you.</p></details><details><summary>Can I book a cleaning online?</summary><p>Yes. <a href="#/book">Book online</a> to choose your service, see your price, and pick an open appointment at least 24 hours ahead. You can also call or email us.</p></details></div></div></div>
 </section>
 
 <!-- ══════════════ RESIDENTIAL SERVICE REQUEST — BOOKING ══════════════ -->
 <section class="page book-page" data-page="/book" hidden>
-  <div class="book-hero"><div class="wrap"><p class="res-overline">RESIDENTIAL CLEANING</p><h1>Request your cleaning service.</h1><p>Tell us about your home and preferred cleaning date. ADWA will confirm the scope, final price, and cleaning availability before scheduling.</p></div></div>
+  <div class="book-hero"><div class="wrap"><p class="res-overline">RESIDENTIAL CLEANING</p><h1>Book your cleaning online.</h1><p>Choose your service, see your price, and pick an open appointment in a few minutes.</p></div></div>
   <div class="res-section"><div class="wrap book-layout">
     <div class="book-main">
-      <div class="res-section-head"><p class="res-overline">CLEANING SERVICE REQUEST</p><h2>Online booking is coming soon.</h2><p>We're setting up our new online scheduling. For now, reach us by phone or email and we'll confirm your request before scheduling.</p></div>
-      <div class="booking-pending"><span class="booking-pending-icon" aria-hidden="true">✧</span><h3>Online booking is coming soon.</h3><p>We're setting up our new online scheduling. To request a cleaning now, call <a href="tel:+18889839843">(888) 983-9843</a> or email <a href="mailto:info@adwaveteranfacilityservices.com">info@adwaveteranfacilityservices.com</a> — we'll confirm the date, scope, and final price before scheduling.</p></div>
-      <div class="book-quote-choice"><div><p class="res-overline">HAVE A SPECIAL REQUEST?</p><h3>Need a personalized quote?</h3><p>Use the same secure request form to describe additional cleaning priorities or ask about recurring service.</p></div><a class="action action-outline" href="#/residential#request">View Cleaning Prices <span aria-hidden="true">↗</span></a></div>
+      <div class="res-section-head"><p class="res-overline">ONLINE BOOKING</p><h2>Build your clean and see your price.</h2><p>Enter your home details and any extras. Your price updates as you go, and sales tax is added based on your address.</p></div>
+      <div class="booking-embed">
+        <iframe
+          src="https://app.scheduledrop.com/public/forms/11332?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmb3JtX2lkcyI6WyIxMTMzMiJdLCJjbGllbnRfaWQiOjEzNDIsImlhdCI6MTc5NjI1NjI3OH0.Z4cwvcr7VCWmSRRJPbn9ctCu1YjCGKF47inF37674iY"
+          title="Book a residential cleaning with ADWA"
+          loading="lazy"></iframe>
+      </div>
+      <p class="booking-fallback">Form not loading? <a href="https://app.scheduledrop.com/public/forms/11332?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmb3JtX2lkcyI6WyIxMTMzMiJdLCJjbGllbnRfaWQiOjEzNDIsImlhdCI6MTc5NjI1NjI3OH0.Z4cwvcr7VCWmSRRJPbn9ctCu1YjCGKF47inF37674iY" target="_blank" rel="noopener">Open the booking form in a new tab</a> or call <a href="tel:+18889839843">(888) 983-9843</a>.</p>
+      <div class="book-quote-choice"><div><p class="res-overline">HAVE A SPECIAL REQUEST?</p><h3>Need a personalized quote?</h3><p>Larger homes, unusual requests, or questions about recurring service? Reach out and we'll put together a quote.</p></div><a class="action action-outline" href="#/residential#request">Request a Free Quote <span aria-hidden="true">↗</span></a></div>
     </div>
-    <aside class="book-aside"><h2>What to expect</h2><ol><li><span>1</span><div><strong>Submit your request</strong><p>Provide your home size, cleaning type and preferred date.</p></div></li><li><span>2</span><div><strong>We check availability</strong><p>ADWA reviews the details and coordinates an available cleaning professional.</p></div></li><li><span>3</span><div><strong>Approve the details</strong><p>We confirm the final price and schedule before any payment request is sent.</p></div></li></ol><p class="book-help">Questions? <a href="tel:+18889839843">Call (888) 983-9843</a> or <a href="#/contact">contact ADWA</a>.</p></aside>
+    <aside class="book-aside"><h2>What to expect</h2><ol><li><span>1</span><div><strong>Build your clean</strong><p>Choose a service, enter your home size, and add any extras.</p></div></li><li><span>2</span><div><strong>Pick a time</strong><p>Choose an open appointment at least 24 hours out.</p></div></li><li><span>3</span><div><strong>Get your confirmation</strong><p>You'll receive a confirmation email with your appointment details.</p></div></li></ol><p class="book-help">Questions? <a href="tel:+18889839843">Call (888) 983-9843</a> or <a href="#/contact">contact ADWA</a>.</p></aside>
   </div></div>
 </section>
 
@@ -2140,7 +2157,7 @@ function route(){
   const path = PAGE_META[canonicalPath] ? canonicalPath : "/";
 
   $$(".page").forEach(p => { p.hidden = p.dataset.page !== path; });
-  $("#desknav a, #mobnav a, #ftr-nav a").forEach(a => {
+  $$("#desknav a, #mobnav a, #ftr-nav a").forEach(a => {
     const href = a.getAttribute("href");
     if (href === "#" + path || href === "#" + raw) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -2465,8 +2482,9 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu();
 
 route();
 
-/* Keep the informational estimate available for customers. */
+/* Price estimate. Prices mirror ScheduleDrop form 11332 (average condition, no pets, one-time). */
 (function initResidentialExperience(){
+  const serviceInputs = $$('input[name="serviceType"]');
   const rateInputs = $$('input[name="homeRate"]');
   const extras = $$('input[name="priceExtra"]');
   const quoteEstimate = $("#res-quote-estimate");
@@ -2474,25 +2492,32 @@ route();
     style: "currency", currency: "USD", maximumFractionDigits: 0
   });
   function recalc(){
+    const service = serviceInputs.find(s => s.checked) || serviceInputs[0];
     const chosen = rateInputs.find(rate => rate.checked);
-    if (!chosen) return;
+    if (!chosen || !service) return;
+    const key = service.value;
+    rateInputs.forEach(rate => {
+      const price = rate.closest("label").querySelector("b");
+      if (price) price.textContent = dollars.format(Number(rate.dataset[key]));
+    });
     const selected = extras.filter(extra => extra.checked);
-    const total = Number(chosen.value) + selected.reduce((sum, extra) => sum + Number(extra.value), 0);
-    const details = selected.length ? selected.map(extra => extra.dataset.label).join(" · ") : "Standard cleaning, no add-ons";
-    $$(".res-price-choice").forEach(label => label.classList.toggle("is-selected", label.contains(chosen)));
+    const total = Number(chosen.dataset[key]) + selected.reduce((sum, extra) => sum + Number(extra.value), 0);
+    const details = service.dataset.service + (selected.length ? " · " + selected.map(extra => extra.dataset.label).join(" · ") : ", no add-ons");
+    $$(".res-price-choice").forEach(label => {
+      const input = label.querySelector("input");
+      label.classList.toggle("is-selected", !!(input && input.checked));
+    });
     $("#estimate-home").textContent = chosen.dataset.home;
     $("#estimate-total").textContent = dollars.format(total);
     $("#estimate-extras").textContent = details;
-    quoteEstimate.textContent = "Calculator estimate: " + chosen.dataset.home + " · " + dollars.format(total) + " · " + details;
+    if (quoteEstimate) quoteEstimate.textContent = "Calculator estimate: " + chosen.dataset.home + " · " + dollars.format(total) + " · " + details;
   }
-  [...rateInputs, ...extras].forEach(input => input.addEventListener("change", () => {
+  [...serviceInputs, ...rateInputs, ...extras].forEach(input => input.addEventListener("change", () => {
     recalc();
-    quoteEstimate.hidden = false;
+    if (quoteEstimate) quoteEstimate.hidden = false;
   }));
-  $("#estimate-cta").addEventListener("click", () => {
-    recalc();
-    quoteEstimate.hidden = false;
-  });
+  const cta = $("#estimate-cta");
+  if (cta) cta.addEventListener("click", () => { recalc(); if (quoteEstimate) quoteEstimate.hidden = false; });
   recalc();
 })();
 
