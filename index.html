@@ -1145,38 +1145,16 @@ h1:focus,h1:focus-visible{outline:none}
     <div class="rv" style="text-align:center">
       <p class="eyebrow" style="color:var(--gold-dark)">Application</p>
       <h2 class="h-lg" style="margin-top:.7rem">Apply to partner with ADWA</h2>
-      <p class="muted" style="margin-top:.6rem">Takes about two minutes. We reply to every application within <span id="prt-rt"></span>.</p>
+      <p class="muted" style="margin-top:.6rem">Takes about five minutes. We reply to every application within <span id="prt-rt"></span>. We do not ask about criminal history on this application.</p>
     </div>
 
-    <div id="prt-done" hidden class="done" style="margin-top:2rem">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--gold-dark)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-      <h2>Application received</h2>
-      <p id="prt-done-msg"></p>
+    <div class="booking-embed">
+      <iframe
+        src="https://app.scheduledrop.com/public/hiring-forms/1472?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmb3JtX2lkcyI6WzE0NzJdLCJjbGllbnRfaWQiOjEzNDIsImlhdCI6MTc5NjU4NTE3NH0.Cnanodm0TuY7LUrktEj75TljZw3aiY9i8SdBDZ18UkA"
+        title="Apply to partner with ADWA"
+        loading="lazy"></iframe>
     </div>
-
-    <form id="prt-form" novalidate class="rv prt-form" style="margin-top:2rem">
-      <div><label class="lbl" for="p-name">Full name / company name</label><input class="inp" id="p-name" name="name" autocomplete="organization"><p class="err" data-err="name" hidden></p></div>
-      <div class="field-row">
-        <div><label class="lbl" for="p-phone">Phone number</label><input class="inp" id="p-phone" name="phone" type="tel" autocomplete="tel"><p class="err" data-err="phone" hidden></p></div>
-        <div><label class="lbl" for="p-email">Email address</label><input class="inp" id="p-email" name="email" type="email" autocomplete="email"><p class="err" data-err="email" hidden></p></div>
-      </div>
-      <div><label class="lbl" for="p-exp">Experience level</label>
-        <select class="inp" id="p-exp" name="experience"><option value="">Select experience</option><option>1&ndash;2 years</option><option>3&ndash;5 years</option><option>5+ years</option></select>
-        <p class="err" data-err="experience" hidden></p></div>
-      <fieldset class="radio-set"><legend>Do you have your own reliable transportation and professional cleaning supplies?</legend>
-        <label><input type="radio" name="equipped" value="Yes"> Yes</label>
-        <label><input type="radio" name="equipped" value="No"> No</label>
-        <p class="err" data-err="equipped" hidden></p></fieldset>
-      <fieldset class="radio-set"><legend>Do you carry active General Liability Insurance?</legend>
-        <label><input type="radio" name="insurance" value="Yes"> Yes</label>
-        <label><input type="radio" name="insurance" value="No"> No</label>
-        <label><input type="radio" name="insurance" value="Willing to obtain"> Willing to obtain</label>
-        <p class="err" data-err="insurance" hidden></p></fieldset>
-      <div><label class="lbl" for="p-area">Cities / counties you are willing to service in the Philadelphia area</label><input class="inp" id="p-area" name="area" placeholder="e.g., Philadelphia, Montgomery County, Delaware County"><p class="err" data-err="area" hidden></p></div>
-      <div class="hp" aria-hidden="true"><label for="p-hp">Leave this empty</label><input id="p-hp" name="website" tabindex="-1" autocomplete="off"></div>
-      <p class="alert" id="prt-alert" hidden role="alert"></p>
-      <button class="btn btn-gold" type="submit" style="width:100%">[ Submit Application ]</button>
-    </form>
+    <p class="booking-fallback">Form not loading? <a href="https://app.scheduledrop.com/public/hiring-forms/1472?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmb3JtX2lkcyI6WzE0NzJdLCJjbGllbnRfaWQiOjEzNDIsImlhdCI6MTc5NjU4NTE3NH0.Cnanodm0TuY7LUrktEj75TljZw3aiY9i8SdBDZ18UkA" target="_blank" rel="noopener">Open the partner application in a new tab</a> or text <a href="tel:+12675515537">(267) 551-5537</a>.</p>
   </div></div>
 </section>
 
