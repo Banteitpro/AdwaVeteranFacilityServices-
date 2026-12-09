@@ -921,6 +921,7 @@ h1:focus,h1:focus-visible{outline:none}
 .area-links a:hover{background:#1A4938;color:#fff}
 .area-page .book-hero{padding-block:3.5rem 2.75rem;background:#F9F6EE}
 .area-page .book-hero h1{margin-top:.6rem}
+@media(max-width:760px){.partner-bar .pb-co{display:none}}
 .area-body{max-width:44rem;margin:0 auto;line-height:1.8;color:#3c5248}
 </style>
 </head>
@@ -930,7 +931,7 @@ h1:focus,h1:focus-visible{outline:none}
 
 
 <!-- ══════════════ HEADER ══════════════ -->
-<div class="partner-bar"><div class="wrap"><span>Now hiring part-time cleaners.</span> <a href="/partner/">See open positions <b aria-hidden="true">→</b></a></div></div>
+<div class="partner-bar"><div class="wrap"><span>Now hiring part-time cleaners.</span> <a href="/partner/#apply">Apply as a cleaner <b aria-hidden="true">→</b></a> <span class="pb-co"><span aria-hidden="true">&middot;</span> <a href="/partner/#apply-company">Cleaning companies: subcontract with us <b aria-hidden="true">→</b></a></span><a hidden href="/partner/"> <b aria-hidden="true">→</b></a></div></div>
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="/" aria-label="ADWA Veteran Facility Services LLC home">
@@ -1146,7 +1147,7 @@ h1:focus,h1:focus-visible{outline:none}
     <p class="eyebrow" style="color:var(--gold)">Careers &middot; Philadelphia area</p>
     <h1>Join the ADWA Team</h1>
     <p class="res-sub">We&rsquo;re hiring part-time cleaners for homes and offices in Philadelphia and nearby counties. Established cleaning companies can also apply to work with us as subcontractors.</p>
-    <div class="hero-cta" style="margin-top:1.8rem"><a class="btn btn-gold" href="#apply">[ Apply Now ]</a></div>
+    <div class="hero-cta" style="margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:.8rem"><a class="btn btn-gold" href="#apply">[ Apply as a Cleaner ]</a><a class="btn btn-gold" href="#apply-company">[ Apply as a Cleaning Company ]</a></div>
     <div class="rule"></div>
   </div></div>
 
@@ -1160,6 +1161,7 @@ h1:focus,h1:focus-visible{outline:none}
         <h3>What you need</h3>
         <ul class="bullets" style="margin-top:.8rem"><li>18 or older and authorized to work in the United States</li><li>Cleaning experience preferred; we train motivated beginners</li><li>Reliable transportation to job sites</li><li>Willingness to complete a background check after a conditional job offer</li></ul>
       </div>
+      <p style="margin-top:1.2rem"><a class="action action-primary" href="#apply">Apply as a part-time cleaner <span aria-hidden="true">→</span></a></p>
     </div>
     <div class="rv">
       <div class="panel" style="padding:1.6rem">
@@ -1168,24 +1170,32 @@ h1:focus,h1:focus-visible{outline:none}
         <p class="muted" style="margin-top:.7rem">If you already run your own cleaning business, you can apply to take overflow and commercial jobs with ADWA. You quote your price for each job, choose which jobs to accept, and manage your own crew and methods.</p>
         <ul class="bullets" style="margin-top:.9rem"><li>A registered business with its own clients</li><li>Active general liability insurance naming ADWA as an additional insured</li><li>Your own supplies, equipment, and transportation</li><li>A signed subcontractor agreement and Form W-9</li></ul>
         <p class="xs muted" style="margin-top:1rem;border-top:1px solid var(--line);padding-top:.9rem;line-height:1.7">Individual cleaners apply for the part-time positions. The subcontractor program is only for businesses that already operate independently.</p>
+        <p style="margin-top:1.1rem"><a class="action action-primary" href="#apply-company">Apply as a cleaning company <span aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </div></div>
 
   <div class="pad" id="apply" style="background:var(--cream)"><div class="wrap" style="max-width:46rem">
     <div class="rv" style="text-align:center">
-      <p class="eyebrow" style="color:var(--gold-dark)">Application</p>
-      <h2 class="h-lg" style="margin-top:.7rem">Apply to join ADWA</h2>
-      <p class="muted" style="margin-top:.6rem">One application for cleaners and cleaning companies. Takes about five minutes. We reply to every application within <span id="prt-rt"></span>. We do not ask about criminal history on this application.</p>
+      <p class="eyebrow" style="color:var(--gold-dark)">Part-time cleaners</p>
+      <h2 class="h-lg" style="margin-top:.7rem">Part-Time Cleaner Application</h2>
+      <p class="muted" style="margin-top:.6rem">Takes about five minutes. We reply to every application within <span id="prt-rt"></span>. We do not ask about criminal history on this application.</p>
     </div>
-
     <div class="booking-embed">
-      <iframe
-        src="https://app.scheduledrop.com/public/hiring-forms/1472?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmb3JtX2lkcyI6WzE0NzJdLCJjbGllbnRfaWQiOjEzNDIsImlhdCI6MTc5NjU4NTE3NH0.Cnanodm0TuY7LUrktEj75TljZw3aiY9i8SdBDZ18UkA"
-        title="Apply to join ADWA"
-        loading="lazy"></iframe>
+      <iframe src="https://app.scheduledrop.com/public/hiring-forms/1472?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmb3JtX2lkcyI6WzE0NzJdLCJjbGllbnRfaWQiOjEzNDIsImlhdCI6MTc5NjU4NTE3NH0.Cnanodm0TuY7LUrktEj75TljZw3aiY9i8SdBDZ18UkA" title="Part-Time Cleaner Application" loading="lazy"></iframe>
     </div>
-    <p class="booking-fallback">Form not loading? <a href="https://app.scheduledrop.com/public/hiring-forms/1472?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmb3JtX2lkcyI6WzE0NzJdLCJjbGllbnRfaWQiOjEzNDIsImlhdCI6MTc5NjU4NTE3NH0.Cnanodm0TuY7LUrktEj75TljZw3aiY9i8SdBDZ18UkA" target="_blank" rel="noopener">Open the application in a new tab</a> or text <a href="tel:+12675515537">(267) 551-5537</a>.</p>
+    <p class="booking-fallback">Form not loading? <a href="https://app.scheduledrop.com/public/hiring-forms/1472?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmb3JtX2lkcyI6WzE0NzJdLCJjbGllbnRfaWQiOjEzNDIsImlhdCI6MTc5NjU4NTE3NH0.Cnanodm0TuY7LUrktEj75TljZw3aiY9i8SdBDZ18UkA" target="_blank" rel="noopener">Open the cleaner application in a new tab</a> or text <a href="tel:+12675515537">(267) 551-5537</a>.</p>
+  </div></div>
+<div class="pad" id="apply-company" style="background:#fff"><div class="wrap" style="max-width:46rem">
+    <div class="rv" style="text-align:center">
+      <p class="eyebrow" style="color:var(--gold-dark)">Cleaning companies</p>
+      <h2 class="h-lg" style="margin-top:.7rem">Cleaning Company Subcontractor Application</h2>
+      <p class="muted" style="margin-top:.6rem">For registered cleaning businesses with their own clients and insurance. Individual cleaners should use the part-time application above.</p>
+    </div>
+    <div class="booking-embed">
+      <iframe src="https://app.scheduledrop.com/public/hiring-forms/1531?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmb3JtX2lkcyI6WzE1MzFdLCJjbGllbnRfaWQiOjEzNDIsImlhdCI6MTc5Njc4ODU0N30.PJYEFos6pOZT7qgcy8PHvBeBAYoKJO4CgGK6Sv_rZUw" title="Cleaning Company Subcontractor Application" loading="lazy"></iframe>
+    </div>
+    <p class="booking-fallback">Form not loading? <a href="https://app.scheduledrop.com/public/hiring-forms/1531?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmb3JtX2lkcyI6WzE1MzFdLCJjbGllbnRfaWQiOjEzNDIsImlhdCI6MTc5Njc4ODU0N30.PJYEFos6pOZT7qgcy8PHvBeBAYoKJO4CgGK6Sv_rZUw" target="_blank" rel="noopener">Open the subcontractor application in a new tab</a> or text <a href="tel:+12675515537">(267) 551-5537</a>.</p>
   </div></div>
 </section>
 
