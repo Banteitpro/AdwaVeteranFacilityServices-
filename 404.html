@@ -922,6 +922,10 @@ h1:focus,h1:focus-visible{outline:none}
 .area-page .book-hero{padding-block:3.5rem 2.75rem;background:#F9F6EE}
 .area-page .book-hero h1{margin-top:.6rem}
 @media(max-width:760px){.partner-bar .pb-co{display:none}}
+.careers-link span{font-size:1.1em;padding-left:4px}
+#apply,#apply-company{scroll-margin-top:130px}
+.nav-careers .services-dropdown{min-width:290px}
+.mnav a.mnav-sub{padding-left:1.2rem;font-size:.82rem;text-transform:none;letter-spacing:0}
 .area-body{max-width:44rem;margin:0 auto;line-height:1.8;color:#3c5248}
 </style>
 </head>
@@ -1930,12 +1934,20 @@ function renderNav(){
       '<div class="services-dropdown" id="services-dropdown">'+items+'</div>' +
     '</div>' +
     '<a href="/about/" class="nav-link">About</a>' +
+    '<div class="nav-services nav-careers">' +
+      '<a href="/partner/" class="nav-link careers-link" aria-haspopup="true">Careers <span aria-hidden="true">⌄</span></a>' +
+      '<div class="services-dropdown"><a href="/partner/#apply">Apply as a cleaner</a><a href="/partner/#apply-company">Cleaning companies: subcontract with us</a></div>' +
+    '</div>' +
     '<a href="/contact/" class="nav-link">Contact</a>';
   $("#mobnav").innerHTML =
     '<a href="/">Home</a>' +
     '<button type="button" class="mobile-services-toggle" id="mobile-services-toggle" aria-expanded="false" aria-controls="mobile-services-panel">Services <span aria-hidden="true">⌄</span></button>' +
     '<div class="mobile-services-panel" id="mobile-services-panel" hidden>'+items+'</div>' +
-    '<a href="/about/">About</a><a href="/contact/">Contact</a>' +
+    '<a href="/about/">About</a>' +
+    '<a href="/partner/">Careers</a>' +
+    '<a class="mnav-sub" href="/partner/#apply">Apply as a cleaner</a>' +
+    '<a class="mnav-sub" href="/partner/#apply-company">Cleaning companies: subcontract with us</a>' +
+    '<a href="/contact/">Contact</a>' +
     '<a class="btn btn-gold" href="/book/">Request Cleaning Service</a>' +
     '<a class="mnav-tel" href="'+BUSINESS.phoneHref+'">Call '+BUSINESS.phone+'</a>';
   const services = $("#nav-services"), toggle = $("#services-toggle");
